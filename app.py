@@ -75,9 +75,9 @@ COMPOSITE_ADSI_STATUS_COLORS = {
 # ---------------------------------------------------------------------------
 
 
-@st.cache_data
 def load_bonds(csv_path: str) -> pd.DataFrame:
-    """Read bonds.csv. Cached so repeated interactions don't re-read the file."""
+    """Read bonds.csv. Re-read on every rerun so the dashboard always
+    reflects the latest file contents."""
     return pd.read_csv(csv_path)
 
 
@@ -845,16 +845,22 @@ def render_footer_notes(df: pd.DataFrame) -> None:
 
 
 def render_branding_footer() -> None:
+    history_df = load_adsi_history()
+    if history_df is not None and not history_df.empty:
+        latest_snapshot_date = history_df["snapshot_date"].max().strftime("%d %b %Y")
+    else:
+        latest_snapshot_date = "Not available"
+
     st.divider()
     st.markdown(
-        """
+        f"""
         <div style='font-size:0.85rem; color:#9aa0a6; line-height:1.7;'>
           <strong>Created and maintained by</strong><br>
           Josh Dhokerker<br>
           Product Strategy &bull; AI &bull; Capital Markets<br><br>
           LinkedIn: <a href='https://www.linkedin.com/in/joshuadhokerker/' target='_blank'>https://www.linkedin.com/in/joshuadhokerker/</a><br>
           Email: <a href='mailto:josha1000@gmail.com'>josha1000@gmail.com</a><br><br>
-          Latest Snapshot: 14 Aug 2026
+          Latest Snapshot: {latest_snapshot_date}
         </div>
         """,
         unsafe_allow_html=True,
