@@ -235,6 +235,10 @@ ISSUER_GROUPS: dict[str, str] = {
     "Broadcom": "Infrastructure",
     "AMD": "Infrastructure",
     "CoreWeave": "Infrastructure",
+    "Nvidia": "Infrastructure",
+    "Vertiv": "Infrastructure",
+    "Marvell": "Infrastructure",
+    "Equinix": "Infrastructure",
 }
 
 
